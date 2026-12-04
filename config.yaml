@@ -1,0 +1,160 @@
+# Galaxy Sphere Wallpaper — build configuration
+# All tunable numbers for the Python pipeline live here.
+# Paths are relative to the project root.
+
+author: "Rohan"               # used in the on-screen credit line and README credits
+
+# --------------------------------------------------------------------------
+# Base full-sky map (NASA SVS Deep Star Maps 2020, https://svs.gsfc.nasa.gov/4851)
+# --------------------------------------------------------------------------
+starmap:
+  # Files are tried in order; the first one that exists is used.
+  # EXR (linear HDR) is preferred; a JPG/PNG equirectangular map also works.
+  candidates:
+    - assets/starmap/starmap_2020_4k.exr
+    - assets/starmap/starmap_2020_4k.jpg
+    - assets/starmap/starmap_2020_4k.png
+    - assets/starmap/starmap.jpg
+  # Tone mapping (EXR only; ignored for JPG/PNG which are already display-referred)
+  tonemap:
+    exposure: 1.0            # linear multiplier applied before the curve
+    black_point: 0.0         # linear value subtracted first (lifts/crushes the background)
+    curve: reinhard          # reinhard | clip
+    reinhard_white: 4.0      # linear value that maps to pure white (extended Reinhard)
+    gamma: 2.2               # display gamma; use 0 for the exact sRGB transfer curve
+
+# --------------------------------------------------------------------------
+# Output
+# --------------------------------------------------------------------------
+output:
+  width: 4096                # 2:1 equirectangular; height = width / 2
+  sky_jpg: wallpaper/sky.jpg
+  jpeg_quality: 92
+  preview_png: preview.png
+  preview_width: 2048
+  objects_json: wallpaper/objects.json
+  # Lively/Chromium blocks WebGL textures loaded from file:// URLs.
+  # When true, the pipeline also writes wallpaper/sky_data.js, which embeds the
+  # texture as a base64 data URI (plus objects + credits) so index.html works as
+  # a plain local file. Can also be forced with `--inline-texture`.
+  inline_texture: true
+  sky_data_js: wallpaper/sky_data.js
+  # Draw each Hubble image as its own sharp layer in the browser (a flat quad
+  # tangent to the sky sphere = exact gnomonic projection, at full resolution)
+  # instead of baking it into the 4K sky.jpg. false = bake into sky.jpg.
+  overlays: true
+  overlays_dir: overlays      # relative to the sky.jpg folder
+  overlay_max_side: 2560      # px, longer side of each overlay image
+  overlay_quality: 90         # WebP quality
+
+# View the wallpaper returns to when the cursor is idle (and starts at).
+home:
+  key: pillars                # an image key below, or give ra/dec instead
+
+# --------------------------------------------------------------------------
+# Defaults applied to every Hubble image (each image may override any of these)
+# --------------------------------------------------------------------------
+hubble_defaults:
+  border_threshold: 0.02     # luminance (0..1) below which an edge row/column counts as border
+  feather: 0.18              # feather width as a fraction of the shorter side
+  edge_noise: 0.35           # 0 = clean edge; >0 = organic, wobbly edge (fraction of feather width)
+  edge_noise_scale: 6        # number of noise cells across the image (lower = larger blobs)
+  suppress_background: true  # fade the image's own dark sky to transparent
+  background_low: 0.03       # luminance at/below which alpha is 0
+  background_high: 0.18      # luminance at/above which alpha is 1
+  blend: screen              # screen | over
+  opacity: 1.0
+  brightness: 1.0
+  rotation_deg: 0.0          # rotate the image on the sky (counter-clockwise as seen on screen)
+  supersample: 2.0           # pre-shrink source to ~this many source px per output px (anti-aliasing)
+
+# --------------------------------------------------------------------------
+# Hubble images. Display sizes are deliberately exaggerated (real sizes are
+# arcminutes and would be invisible). RA/Dec = J2000 degrees, taken from the
+# "Coordinates" section of each ESA/Hubble image page (image centre).
+#
+# file:          path WITHOUT extension is fine; .jpg .jpeg .png .tif .tiff are tried
+# rotation_deg:  true on-sky orientation. ESA pages say "North is X deg left/right
+#                of vertical": use  -X  for "left" and  +X  for "right".
+#                Set 0 to keep every image upright instead.
+# crop:          optional [left, top, right, bottom] as fractions of the image
+#
+# With overlays on, sizes are not limited by the 4K sky texture resolution.
+# --------------------------------------------------------------------------
+hubble:
+  - key: pillars
+    name: "Pillars of Creation"
+    designation: "M16"
+    file: assets/hubble/pillars
+    ra: 274.720
+    dec: -13.839
+    size_deg: 34
+    rotation_deg: -35.0          # "North is 35.0 deg left of vertical"
+    page: https://esahubble.org/images/heic1501a/
+    credit: "NASA, ESA/Hubble and the Hubble Heritage Team"
+
+  - key: sombrero
+    name: "Sombrero Galaxy"
+    designation: "M104"
+    file: assets/hubble/sombrero
+    ra: 189.997
+    dec: -11.623
+    size_deg: 40
+    rotation_deg: 5.0            # "North is 5.0 deg right of vertical"
+    page: https://esahubble.org/images/opo0328a/
+    credit: "NASA/ESA and The Hubble Heritage Team (STScI/AURA)"
+
+  - key: whirlpool
+    name: "Whirlpool Galaxy"
+    designation: "M51"
+    file: assets/hubble/whirlpool
+    ra: 202.468
+    dec: 47.213
+    size_deg: 36
+    rotation_deg: 91.9           # "North is 91.9 deg right of vertical"
+    page: https://esahubble.org/images/heic0506a/
+    credit: "NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)"
+
+  - key: crab
+    name: "Crab Nebula"
+    designation: "M1"
+    file: assets/hubble/crab
+    ra: 83.636
+    dec: 22.015
+    size_deg: 28
+    rotation_deg: 0.0            # "North is 0.0 deg left of vertical"
+    page: https://esahubble.org/images/heic0515a/
+    credit: "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)"
+
+  - key: carina
+    name: "Carina Nebula"
+    designation: "NGC 3372"
+    file: assets/hubble/carina
+    ra: 161.120
+    dec: -59.597
+    size_deg: 44
+    rotation_deg: 50.3           # "North is 50.3 deg right of vertical"
+    page: https://esahubble.org/images/heic0707a/
+    credit: "NASA, ESA, N. Smith (University of California, Berkeley), and The Hubble Heritage Team (STScI/AURA)"
+
+  - key: helix
+    name: "Helix Nebula"
+    designation: "NGC 7293"
+    file: assets/hubble/helix
+    ra: 337.411                  # catalogue centre (the ESA page lists no coordinates)
+    dec: -20.837
+    size_deg: 34
+    rotation_deg: 0.0            # not listed on the page
+    # The ESA page is a two-panel collage (2400 x 3000); keep only the top panel.
+    # Also trims the overlaid title text and the "HST/CTIO" label.
+    crop: [0.03, 0.08, 0.97, 0.50]
+    page: https://esahubble.org/images/opo0432a/
+    credit: "NASA, ESA, C.R. O'Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute)"
+
+# --------------------------------------------------------------------------
+# Optional global colour grade (off by default)
+# --------------------------------------------------------------------------
+grade:
+  enabled: false
+  contrast: 1.05             # around mid-grey 0.5
+  saturation: 1.10

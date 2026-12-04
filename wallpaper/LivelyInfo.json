@@ -1,0 +1,12 @@
+{
+  "AppVersion": "2.0.0.0",
+  "Title": "Galaxy Sphere",
+  "Desc": "Interactive 360 degree sky: NASA star map with Hubble images at their true positions. Move the cursor to look around.",
+  "Author": "Rohan",
+  "License": "Code MIT; images NASA SVS / ESA/Hubble (CC BY 4.0)",
+  "Contact": "",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false
+}

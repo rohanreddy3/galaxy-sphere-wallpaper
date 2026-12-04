@@ -1,0 +1,14 @@
+# Downloaded source assets (see README "Download the assets")
+assets/starmap/*
+assets/hubble/*
+!assets/**/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Local tooling
+.claude/
+.vscode/
