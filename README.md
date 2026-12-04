@@ -1,16 +1,16 @@
 # Galaxy Sphere: an interactive 360° sky wallpaper for Windows
 
-You stand inside a sphere of real sky. Move the mouse and the view turns: left to right is a full 360° spin, up and down tilts. The base sky is NASA's full-sky star map, and six Hubble images are blended in at their **true sky positions and orientations**, so turning around means finding the Sombrero Galaxy, the Pillars of Creation, the Carina Nebula and others where they really are.
+You stand inside a sphere of real sky. Move the mouse and the view turns: left to right is a full 360° spin, up and down tilts. The base sky is NASA's full-sky star map, and seven Hubble images are blended in at their **true sky positions and orientations**, so turning around means finding the Sombrero Galaxy, the Pillars of Creation, the Carina Nebula and others where they really are.
 
 It runs as a web wallpaper (HTML + Three.js) inside [Lively Wallpaper](https://github.com/rocksdanister/lively).
 
-![Full-sky preview with the six Hubble images placed](preview.png)
+![Full-sky preview with the seven Hubble images placed](preview.png)
 
 ### Controls
 
 | Input | What it does |
 |---|---|
-| Move the cursor | Left edge to right edge = a full 360° turn; up and down tilts (±40°) |
+| Move the cursor | Left edge to right edge = a full 360° turn; up and down tilts (±55°) |
 | Mouse wheel | Zooms toward the point under the cursor (70° down to 14° field of view) |
 | Double-click | Toggles between zoomed in and normal |
 | Leave the mouse still for 6 s | The view glides back to the home view (Pillars of Creation) and zooms out |
@@ -43,6 +43,7 @@ Save each file in `assets/hubble/` under the name shown. The extension can be `.
 | `crab.jpg` | Crab Nebula (M1) | <https://esahubble.org/images/heic0515a/> | Large JPEG (6.2 MB, 3864 × 3864) |
 | `carina.tif` | Carina Nebula | <https://esahubble.org/images/heic0707a/> | Publication TIFF 4K (9.7 MB) |
 | `helix.jpg` | Helix Nebula (NGC 7293) | <https://esahubble.org/images/opo0432a/> | Large JPEG (0.7 MB) |
+| `cigar.jpg` | Cigar Galaxy (M82) | <https://esahubble.org/images/heic0604a/> | Publication JPEG (4000 × 3116) |
 
 The Helix page is a two-panel collage, and `config.yaml` crops it to the top panel (`crop: [0, 0, 1, 0.8]`). Check `preview.png` and adjust the crop if needed. Any missing image is skipped with a warning.
 
@@ -125,7 +126,7 @@ Then rebuild. Per-image overrides of anything in `hubble_defaults` also work, fo
             `-.____.-´
 
    cursor x: left edge … right edge  →  yaw  +180° … −180°   (one full turn)
-   cursor y: top … bottom            →  pitch +40° … −40°   (clamped)
+   cursor y: top … bottom            →  pitch +55° … −55°   (clamped)
 ```
 
 - **Equirectangular map.** Each pixel is a fixed step in RA and Dec: `RA = (0.5 − x/W)·360`, `Dec = 90 − (y/H)·180`. The left/right seam is at RA 180°, and patches that cross it are split across both edges with no gap.
@@ -145,6 +146,7 @@ Settings live in `config.yaml` (pipeline) and the `CONFIG` object at the top of 
   - Whirlpool Galaxy: NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)
   - Crab Nebula: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)
   - Carina Nebula: NASA, ESA, N. Smith (University of California, Berkeley), and The Hubble Heritage Team (STScI/AURA)
+  - Cigar Galaxy: NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF)
   - Helix Nebula: NASA, ESA, C.R. O'Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute)
 
   The images have been **cropped, feathered and reprojected by Rohan**.

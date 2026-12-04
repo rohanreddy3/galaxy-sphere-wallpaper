@@ -6,7 +6,7 @@
  * (tangent-plane) projection the images were taken in.
  *
  *   cursor left edge -> right edge  = one full 360 deg turn
- *   cursor top -> bottom            = tilt, clamped to +/-40 deg
+ *   cursor top -> bottom            = tilt, clamped to +/-55 deg
  *   mouse wheel                     = zoom towards the point under the cursor
  *   double-click                    = toggle zoom
  *   cursor idle for a few seconds   = glide back to the home view (Pillars of Creation)
@@ -27,8 +27,8 @@
 
     HOME: { RA: 274.72, DEC: -13.84 }, // fallback home view (Pillars of Creation); sky_data.js may override
     YAW_RANGE_RAD: Math.PI,        // +/- -> left..right edge = 2*PI = 360 deg (at normal zoom)
-    PITCH_RANGE_RAD: 0.7,          // cursor at top/bottom edge
-    MAX_PITCH_DEG: 40,             // hard clamp (avoids the stretched poles)
+    PITCH_RANGE_RAD: 0.96,         // cursor at top/bottom edge (~55 deg)
+    MAX_PITCH_DEG: 55,             // hard clamp: reaches M82 at Dec +70 while keeping the pole off-centre
     EASE: 0.05,                    // fraction of the remaining distance covered per 60 Hz frame
 
     IDLE_SECONDS: 6,               // no input for this long -> return home

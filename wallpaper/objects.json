@@ -82,5 +82,19 @@
     "brightness": 1.0,
     "blend": "screen",
     "overlay": "overlays/helix.webp"
+  },
+  {
+    "key": "cigar",
+    "name": "Cigar Galaxy",
+    "designation": "M82",
+    "ra": 148.979,
+    "dec": 69.682,
+    "size_deg": 30.0,
+    "rotation_deg": -50.1,
+    "aspect": 1.28385,
+    "opacity": 1.0,
+    "brightness": 1.0,
+    "blend": "screen",
+    "overlay": "overlays/cigar.webp"
   }
 ]

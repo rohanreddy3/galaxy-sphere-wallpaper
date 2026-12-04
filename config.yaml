@@ -151,6 +151,17 @@ hubble:
     page: https://esahubble.org/images/opo0432a/
     credit: "NASA, ESA, C.R. O'Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute)"
 
+  - key: cigar
+    name: "Cigar Galaxy"
+    designation: "M82"
+    file: assets/hubble/cigar
+    ra: 148.979
+    dec: 69.682
+    size_deg: 30
+    rotation_deg: -50.1          # "North is 50.1 deg left of vertical"
+    page: https://esahubble.org/images/heic0604a/
+    credit: "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF)"
+
 # --------------------------------------------------------------------------
 # Optional global colour grade (off by default)
 # --------------------------------------------------------------------------
