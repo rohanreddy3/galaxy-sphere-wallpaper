@@ -25,7 +25,7 @@
     MAX_PIXEL_RATIO: 2,
     TEXTURE_URL: 'sky.jpg',        // used when sky_data.js has no inlined texture
 
-    HOME: { RA: 274.72, DEC: -13.84 }, // fallback home view (Pillars of Creation); sky_data.js may override
+    HOME: { RA: 270.91, DEC: -24.38 }, // fallback home view (Lagoon Nebula); sky_data.js may override
     YAW_RANGE_RAD: Math.PI,        // +/- -> left..right edge = 2*PI = 360 deg (at normal zoom)
     PITCH_RANGE_RAD: 0.96,         // cursor at top/bottom edge (~55 deg)
     MAX_PITCH_DEG: 55,             // hard clamp: reaches M82 at Dec +70 while keeping the pole off-centre
@@ -57,7 +57,7 @@
     LABEL_ANGLE_DEG: 9,
     LABEL_FADE_SECONDS: 0.6,
 
-    CREDIT: 'Star map: NASA/Goddard SVS · Images: NASA Roman, ESA/Hubble & NASA · Composited by Rohan',
+    CREDIT: 'Star map: NASA/Goddard SVS · Images: NASA Roman, ESA/Hubble, ESA/Webb & NASA · Composited by Rohan',
   };
 
   const DEG = Math.PI / 180;

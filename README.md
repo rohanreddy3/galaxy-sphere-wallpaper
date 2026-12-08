@@ -1,10 +1,10 @@
 # Galaxy Sphere: an interactive 360° sky wallpaper for Windows
 
-You stand inside a sphere of real sky. Move the mouse and the view turns: left to right is a full 360° spin, up and down tilts. The base sky is NASA's full-sky star map, and nine telescope images are blended in at their **true sky positions and orientations**: six from Hubble and three from NASA's new **Nancy Grace Roman Space Telescope** (its first images, released December 2026). Turning around means finding the Sombrero Galaxy, the Pillars of Creation, the Orion Nebula, the Carina Nebula and others where they really are.
+You stand inside a sphere of real sky. Move the mouse and the view turns: left to right is a full 360° spin, up and down tilts. The base sky is NASA's full-sky star map, and fourteen telescope images are blended in at their **true sky positions and orientations**: seven from Hubble, four from the James Webb Space Telescope and three from NASA's new **Nancy Grace Roman Space Telescope** (its first images, released December 2026). Turning around means finding the Lagoon Nebula, the Bubble Nebula, Stephan's Quintet, the Orion Nebula, the Tarantula Nebula and others where they really are.
 
 It runs as a web wallpaper (HTML + Three.js) inside [Lively Wallpaper](https://github.com/rocksdanister/lively).
 
-![Full-sky preview with the nine images placed](preview.png)
+![Full-sky preview with the fourteen images placed](preview.png)
 
 ### Controls
 
@@ -13,7 +13,7 @@ It runs as a web wallpaper (HTML + Three.js) inside [Lively Wallpaper](https://g
 | Move the cursor | Left edge to right edge = a full 360° turn; up and down tilts (±55°) |
 | Mouse wheel | Zooms toward the point under the cursor (70° down to 14° field of view) |
 | Double-click | Toggles between zoomed in and normal |
-| Leave the mouse still for 6 s | The view glides back to the home view (Pillars of Creation) and zooms out |
+| Leave the mouse still for 6 s | The view glides back to the home view (Lagoon Nebula) and zooms out |
 
 When you move the mouse again, control continues from the current view, so it never jumps. The home object is set by `home.key` in `config.yaml`. The timings live in `CONFIG` at the top of `wallpaper/main.js`.
 
@@ -37,16 +37,30 @@ Save each file in `assets/hubble/` under the name shown. The extension can be `.
 
 | Save as | Object | Page | Download option |
 |---|---|---|---|
-| `pillars.tif` | Pillars of Creation (M16) | <https://esahubble.org/images/heic1501a/> | Publication TIFF 4K (37.6 MB) |
+| `lagoon.jpg` | Lagoon Nebula (M8) | <https://esahubble.org/images/heic1808a/> | Publication JPEG (3173 × 4000) |
 | `sombrero.tif` | Sombrero Galaxy (M104) | <https://esahubble.org/images/opo0328a/> | Publication TIFF 4K (18.5 MB) |
 | `whirlpool.tif` | Whirlpool Galaxy (M51) | <https://esahubble.org/images/heic0506a/> | Publication TIFF 4K (25.3 MB) |
-| `crab.jpg` | Crab Nebula (M1) | <https://esahubble.org/images/heic0515a/> | Large JPEG (6.2 MB, 3864 × 3864) |
-| `helix.jpg` | Helix Nebula (NGC 7293) | <https://esahubble.org/images/opo0432a/> | Large JPEG (0.7 MB) |
+| `bubble.jpg` | Bubble Nebula (NGC 7635) | <https://esahubble.org/images/heic1608a/> | Publication JPEG (4000 × 3799) |
+| `veil.jpg` | Veil Nebula (NGC 6960) | <https://esahubble.org/images/heic1520a/> | Publication JPEG (4000 × 2667) |
+| `ngc2525.jpg` | Barred spiral NGC 2525 | <https://esahubble.org/images/heic2018b/> | Publication JPEG (3657 × 3920) |
 | `cigar.jpg` | Cigar Galaxy (M82) | <https://esahubble.org/images/heic0604a/> | Publication JPEG (4000 × 3116) |
+
+### Webb images: ESA/Webb
+
+Save each file in `assets/webb/`. Use the **Publication JPEG** (4000 px) on each page.
+
+| Save as | Object | Page |
+|---|---|---|
+| `rhooph.jpg` | Rho Ophiuchi cloud complex | <https://esawebb.org/images/weic2316a/> |
+| `tarantula.jpg` | Tarantula Nebula (30 Doradus) | <https://esawebb.org/images/weic2212a/> |
+| `cartwheel.jpg` | Cartwheel Galaxy | <https://esawebb.org/images/weic2211a/> |
+| `stephan.jpg` | Stephan's Quintet | <https://esawebb.org/images/weic2208a/> |
+
+The Tarantula page lists no orientation; its rotation comes from the AVM metadata embedded in the image (`Spatial.Rotation`).
 
 ### Roman Space Telescope images: NASA
 
-Save each file in `assets/roman/`. The full-resolution JPEGs are large (20–40 MB); the pipeline shrinks them to 2560 px.
+Save each file in `assets/roman/`. The full-resolution JPEGs are large (20–40 MB); the pipeline shrinks them to 2048 px.
 
 | Save as | Object | Page | Direct download |
 |---|---|---|---|
@@ -56,7 +70,7 @@ Save each file in `assets/roman/`. The full-resolution JPEGs are large (20–40 
 
 Roman images are published without a north arrow. Their rotation and centre in `config.yaml` were found by matching the bright stars in each image to the Gaia DR3 catalogue.
 
-The Helix page is a two-panel collage, and `config.yaml` crops it to the top panel (`crop: [0, 0, 1, 0.8]`). Check `preview.png` and adjust the crop if needed. Any missing image is skipped with a warning.
+Any missing image is skipped with a warning.
 
 ## 2. Build the sky texture
 
@@ -143,7 +157,7 @@ Then rebuild. Per-image overrides of anything in `hubble_defaults` also work, fo
 - **Equirectangular map.** Each pixel is a fixed step in RA and Dec: `RA = (0.5 − x/W)·360`, `Dec = 90 − (y/H)·180`. The left/right seam is at RA 180°, and patches that cross it are split across both edges with no gap.
 - **Gnomonic reprojection.** A Hubble image is a flat picture of a small patch of sky, which is a tangent plane. For every output pixel near the patch, the pipeline converts (x, y) to (RA, Dec), projects that onto the plane tangent at the image centre, rotates by the image's position angle, scales to image pixels, and samples bilinearly. This is vectorised with NumPy and `cv2.remap`. Pasting the image straight into the map would distort it badly near the poles, while this keeps Carina (Dec −60°) looking right on the sphere.
 - **Feathering.** The alpha mask is a distance-transform falloff with smoothstep and a low-frequency noise wobble, so there are no rectangular edges. It is multiplied by a luminance mask so the image's own black sky doesn't cover the stars. Blending uses `screen` by default.
-- **Sharp image layers.** By default (`output.overlays: true`), the Hubble images are *not* baked into the 4K `sky.jpg`. Each one is exported as an RGBA WebP (up to 2560 px, with the feathered alpha), and the browser draws it as a flat quad touching the sky sphere at the object's position. Seen from the centre of the sphere, a flat tangent plane *is* the gnomonic projection, so the images can be large and stay sharp when zoomed, while the star map stays at 4K. They are blended with "screen" in display space, the same as the pipeline. `preview.png` still shows the composited result.
+- **Sharp image layers.** By default (`output.overlays: true`), the Hubble images are *not* baked into the 4K `sky.jpg`. Each one is exported as an RGBA WebP (up to 2048 px, with the feathered alpha), and the browser draws it as a flat quad touching the sky sphere at the object's position. Seen from the centre of the sphere, a flat tangent plane *is* the gnomonic projection, so the images can be large and stay sharp when zoomed, while the star map stays at 4K. They are blended with "screen" in display space, the same as the pipeline. Nebulae that sit on the bright Milky Way (Lagoon, Rho Ophiuchi) use `blend: over` instead, so they keep their colour. `preview.png` still shows the composited result.
 - **Front end.** A Three.js sphere viewed from inside, with eased cursor-to-angle mapping (`1 − (1 − ease)^(dt·60)`, the same feel at 30 and 144 fps), an idle drift, an optional twinkle layer, and rendering paused while the page is hidden.
 
 Settings live in `config.yaml` (pipeline) and the `CONFIG` object at the top of `wallpaper/main.js` (field of view, easing, tilt, idle drift, twinkle, labels).
@@ -152,14 +166,18 @@ Settings live in `config.yaml` (pipeline) and the `CONFIG` object at the top of 
 
 - **Star map:** NASA/Goddard Space Flight Center Scientific Visualization Studio, *Deep Star Maps 2020*, <https://svs.gsfc.nasa.gov/4851>. Follow the credit guidance on that page.
 - **Hubble images** (ESA/Hubble, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Credits as given on each page:
-  - Pillars of Creation: NASA, ESA/Hubble and the Hubble Heritage Team
+  - Lagoon Nebula: NASA, ESA, STScI
+  - Bubble Nebula: NASA, ESA, Hubble Heritage Team
+  - Veil Nebula: NASA, ESA, Hubble Heritage Team
+  - NGC 2525: ESA/Hubble & NASA, A. Riess and the SH0ES team. Acknowledgment: Mahdi Zamani
   - Sombrero Galaxy: NASA/ESA and The Hubble Heritage Team (STScI/AURA)
   - Whirlpool Galaxy: NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)
-  - Crab Nebula: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)
   - Cigar Galaxy: NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF)
-  - Helix Nebula: NASA, ESA, C.R. O'Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute)
 
   The images have been **cropped, feathered and reprojected by Rohan**.
+- **Webb images** (ESA/Webb, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Credits as given on each page:
+  - Rho Ophiuchi: NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI)
+  - Tarantula Nebula, Cartwheel Galaxy, Stephan's Quintet: NASA, ESA, CSA, STScI
 - **Roman Space Telescope images** (NASA, public domain). Credits as given on each page:
   - Orion Nebula: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)
   - Carina Nebula Complex: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)

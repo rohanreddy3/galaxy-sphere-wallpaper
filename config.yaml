@@ -44,12 +44,12 @@ output:
   # instead of baking it into the 4K sky.jpg. false = bake into sky.jpg.
   overlays: true
   overlays_dir: overlays      # relative to the sky.jpg folder
-  overlay_max_side: 2560      # px, longer side of each overlay image
+  overlay_max_side: 2048      # px, longer side of each overlay image (14 images: keep GPU memory modest)
   overlay_quality: 90         # WebP quality
 
 # View the wallpaper returns to when the cursor is idle (and starts at).
 home:
-  key: pillars                # an image key below, or give ra/dec instead
+  key: lagoon                 # an image key below, or give ra/dec instead
 
 # --------------------------------------------------------------------------
 # Defaults applied to every Hubble image (each image may override any of these)
@@ -82,17 +82,6 @@ hubble_defaults:
 # With overlays on, sizes are not limited by the 4K sky texture resolution.
 # --------------------------------------------------------------------------
 hubble:
-  - key: pillars
-    name: "Pillars of Creation"
-    designation: "M16"
-    file: assets/hubble/pillars
-    ra: 274.720
-    dec: -13.839
-    size_deg: 34
-    rotation_deg: -35.0          # "North is 35.0 deg left of vertical"
-    page: https://esahubble.org/images/heic1501a/
-    credit: "NASA, ESA/Hubble and the Hubble Heritage Team"
-
   - key: sombrero
     name: "Sombrero Galaxy"
     designation: "M104"
@@ -115,31 +104,6 @@ hubble:
     page: https://esahubble.org/images/heic0506a/
     credit: "NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)"
 
-  - key: crab
-    name: "Crab Nebula"
-    designation: "M1"
-    file: assets/hubble/crab
-    ra: 83.636
-    dec: 22.015
-    size_deg: 24                 # smaller so it doesn't touch Orion (27 deg away)
-    rotation_deg: 0.0            # "North is 0.0 deg left of vertical"
-    page: https://esahubble.org/images/heic0515a/
-    credit: "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)"
-
-  - key: helix
-    name: "Helix Nebula"
-    designation: "NGC 7293"
-    file: assets/hubble/helix
-    ra: 337.411                  # catalogue centre (the ESA page lists no coordinates)
-    dec: -20.837
-    size_deg: 34
-    rotation_deg: 0.0            # not listed on the page
-    # The ESA page is a two-panel collage (2400 x 3000); keep only the top panel.
-    # Also trims the overlaid title text and the "HST/CTIO" label.
-    crop: [0.03, 0.08, 0.97, 0.50]
-    page: https://esahubble.org/images/opo0432a/
-    credit: "NASA, ESA, C.R. O'Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute)"
-
   - key: cigar
     name: "Cigar Galaxy"
     designation: "M82"
@@ -150,6 +114,110 @@ hubble:
     rotation_deg: -50.1          # "North is 50.1 deg left of vertical"
     page: https://esahubble.org/images/heic0604a/
     credit: "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF)"
+
+  # ---- Hubble ----
+  - key: lagoon
+    name: "Lagoon Nebula"
+    designation: "M8"
+    file: assets/hubble/lagoon
+    ra: 270.9143
+    dec: -24.3805
+    size_deg: 42
+    rotation_deg: 45.1           # "North is 45.1 deg right of vertical"
+    # Sits on the bright Milky Way: "screen" would wash it out, so draw it over
+    # the sky ("over" blend) and keep its dark lanes; the ragged feather hides the frame.
+    blend: over
+    suppress_background: false
+    feather: 0.17
+    edge_noise: 0.5
+    page: https://esahubble.org/images/heic1808a/
+    credit: "NASA, ESA, STScI"
+
+  - key: bubble
+    name: "Bubble Nebula"
+    designation: "NGC 7635"
+    file: assets/hubble/bubble
+    ra: 350.1754
+    dec: 61.1912
+    size_deg: 28
+    rotation_deg: -33.6          # "North is 33.6 deg left of vertical"
+    page: https://esahubble.org/images/heic1608a/
+    credit: "NASA, ESA, Hubble Heritage Team"
+
+  - key: veil
+    name: "Veil Nebula"
+    designation: "NGC 6960"
+    file: assets/hubble/veil
+    ra: 311.4276
+    dec: 30.9650
+    size_deg: 26
+    rotation_deg: -137.7         # "North is 137.7 deg left of vertical"
+    feather: 0.30
+    edge_noise: 0.5
+    page: https://esahubble.org/images/heic1520a/
+    credit: "NASA, ESA, Hubble Heritage Team"
+
+  - key: ngc2525
+    name: "Barred Spiral Galaxy"
+    designation: "NGC 2525"
+    file: assets/hubble/ngc2525
+    ra: 121.4073
+    dec: -11.4266
+    size_deg: 30
+    rotation_deg: 117.2          # "North is 117.2 deg right of vertical"
+    page: https://esahubble.org/images/heic2018b/
+    credit: "ESA/Hubble & NASA, A. Riess and the SH0ES team. Acknowledgment: Mahdi Zamani"
+
+  # ---- James Webb Space Telescope (ESA/Webb, CC BY 4.0) ----
+  - key: rhooph
+    name: "Rho Ophiuchi"
+    designation: "Webb"
+    file: assets/webb/rhooph
+    ra: 246.6273
+    dec: -24.3854
+    size_deg: 25                 # 22 deg from the Lagoon; the soft edges just meet
+    rotation_deg: -80.6          # "North is 80.6 deg left of vertical"
+    blend: over                  # on the Milky Way too (see Lagoon)
+    suppress_background: false
+    feather: 0.22
+    edge_noise: 0.5
+    page: https://esawebb.org/images/weic2316a/
+    credit: "NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI)"
+
+  - key: tarantula
+    name: "Tarantula Nebula"
+    designation: "30 Dor · Webb"
+    file: assets/webb/tarantula
+    ra: 84.6984
+    dec: -69.0953
+    size_deg: 30
+    rotation_deg: -13.5          # from the image's AVM metadata (Spatial.Rotation 13.54)
+    feather: 0.30
+    edge_noise: 0.5
+    page: https://esawebb.org/images/weic2212a/
+    credit: "NASA, ESA, CSA, STScI"
+
+  - key: cartwheel
+    name: "Cartwheel Galaxy"
+    designation: "Webb"
+    file: assets/webb/cartwheel
+    ra: 9.4232
+    dec: -33.7131
+    size_deg: 24
+    rotation_deg: -28.0          # "North is 28.0 deg left of vertical"
+    page: https://esawebb.org/images/weic2211a/
+    credit: "NASA, ESA, CSA, STScI"
+
+  - key: stephan
+    name: "Stephan's Quintet"
+    designation: "Webb"
+    file: assets/webb/stephan
+    ra: 338.9982
+    dec: 33.9584
+    size_deg: 20
+    rotation_deg: 62.0           # "North is 62.0 deg right of vertical"
+    page: https://esawebb.org/images/weic2208a/
+    credit: "NASA, ESA, CSA, STScI"
 
   # ---- NASA Nancy Grace Roman Space Telescope, first images (Dec 2026) ----
   # NASA images are public domain; credits as given on each asset page.

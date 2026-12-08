@@ -2,6 +2,7 @@
 assets/starmap/*
 assets/hubble/*
 assets/roman/*
+assets/webb/*
 !assets/**/.gitkeep
 
 # Python
