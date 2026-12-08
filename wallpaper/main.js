@@ -57,7 +57,7 @@
     LABEL_ANGLE_DEG: 9,
     LABEL_FADE_SECONDS: 0.6,
 
-    CREDIT: 'Star map: NASA/Goddard SVS · Images: ESA/Hubble & NASA · Composited by Rohan',
+    CREDIT: 'Star map: NASA/Goddard SVS · Images: NASA Roman, ESA/Hubble & NASA · Composited by Rohan',
   };
 
   const DEG = Math.PI / 180;

@@ -1,6 +1,7 @@
 # Downloaded source assets (see README "Download the assets")
 assets/starmap/*
 assets/hubble/*
+assets/roman/*
 !assets/**/.gitkeep
 
 # Python

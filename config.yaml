@@ -121,21 +121,10 @@ hubble:
     file: assets/hubble/crab
     ra: 83.636
     dec: 22.015
-    size_deg: 28
+    size_deg: 24                 # smaller so it doesn't touch Orion (27 deg away)
     rotation_deg: 0.0            # "North is 0.0 deg left of vertical"
     page: https://esahubble.org/images/heic0515a/
     credit: "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)"
-
-  - key: carina
-    name: "Carina Nebula"
-    designation: "NGC 3372"
-    file: assets/hubble/carina
-    ra: 161.120
-    dec: -59.597
-    size_deg: 44
-    rotation_deg: 50.3           # "North is 50.3 deg right of vertical"
-    page: https://esahubble.org/images/heic0707a/
-    credit: "NASA, ESA, N. Smith (University of California, Berkeley), and The Hubble Heritage Team (STScI/AURA)"
 
   - key: helix
     name: "Helix Nebula"
@@ -161,6 +150,45 @@ hubble:
     rotation_deg: -50.1          # "North is 50.1 deg left of vertical"
     page: https://esahubble.org/images/heic0604a/
     credit: "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF)"
+
+  # ---- NASA Nancy Grace Roman Space Telescope, first images (Dec 2026) ----
+  # NASA images are public domain; credits as given on each asset page.
+  # Orientation and centre solved by matching the bright stars to Gaia DR3.
+  - key: orion
+    name: "Orion Nebula"
+    designation: "M42 · Roman"
+    file: assets/roman/orion
+    ra: 83.8554
+    dec: -5.4215
+    size_deg: 26
+    rotation_deg: 30.0           # Gaia match: 17 stars, 2.5 px
+    page: https://science.nasa.gov/asset/roman/orion-nebula/
+    credit: "NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+
+  - key: carina
+    name: "Carina Nebula"
+    designation: "NGC 3324 · Roman"
+    file: assets/roman/carina
+    ra: 159.5547
+    dec: -58.5751
+    size_deg: 50
+    rotation_deg: 80.0           # Gaia match: 10 stars, 1.7 px
+    feather: 0.34                # nebula fills the frame: wider, ragged edge so it melts into the sky
+    edge_noise: 0.55
+    page: https://science.nasa.gov/asset/roman/carina-nebula-complex/
+    credit: "NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+
+  - key: fornax
+    name: "Fornax A"
+    designation: "NGC 1316 · Roman"
+    file: assets/roman/fornax
+    ra: 50.6802
+    dec: -37.2478
+    size_deg: 30
+    rotation_deg: -57.0          # Gaia match: 17 stars; agrees with NGC 1317 lying due north
+    page: https://science.nasa.gov/asset/roman/fornax-a/
+    credit: "NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+
 
 # --------------------------------------------------------------------------
 # Optional global colour grade (off by default)

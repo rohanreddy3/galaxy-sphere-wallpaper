@@ -1,10 +1,10 @@
 # Galaxy Sphere: an interactive 360° sky wallpaper for Windows
 
-You stand inside a sphere of real sky. Move the mouse and the view turns: left to right is a full 360° spin, up and down tilts. The base sky is NASA's full-sky star map, and seven Hubble images are blended in at their **true sky positions and orientations**, so turning around means finding the Sombrero Galaxy, the Pillars of Creation, the Carina Nebula and others where they really are.
+You stand inside a sphere of real sky. Move the mouse and the view turns: left to right is a full 360° spin, up and down tilts. The base sky is NASA's full-sky star map, and nine telescope images are blended in at their **true sky positions and orientations**: six from Hubble and three from NASA's new **Nancy Grace Roman Space Telescope** (its first images, released December 2026). Turning around means finding the Sombrero Galaxy, the Pillars of Creation, the Orion Nebula, the Carina Nebula and others where they really are.
 
 It runs as a web wallpaper (HTML + Three.js) inside [Lively Wallpaper](https://github.com/rocksdanister/lively).
 
-![Full-sky preview with the seven Hubble images placed](preview.png)
+![Full-sky preview with the nine images placed](preview.png)
 
 ### Controls
 
@@ -41,9 +41,20 @@ Save each file in `assets/hubble/` under the name shown. The extension can be `.
 | `sombrero.tif` | Sombrero Galaxy (M104) | <https://esahubble.org/images/opo0328a/> | Publication TIFF 4K (18.5 MB) |
 | `whirlpool.tif` | Whirlpool Galaxy (M51) | <https://esahubble.org/images/heic0506a/> | Publication TIFF 4K (25.3 MB) |
 | `crab.jpg` | Crab Nebula (M1) | <https://esahubble.org/images/heic0515a/> | Large JPEG (6.2 MB, 3864 × 3864) |
-| `carina.tif` | Carina Nebula | <https://esahubble.org/images/heic0707a/> | Publication TIFF 4K (9.7 MB) |
 | `helix.jpg` | Helix Nebula (NGC 7293) | <https://esahubble.org/images/opo0432a/> | Large JPEG (0.7 MB) |
 | `cigar.jpg` | Cigar Galaxy (M82) | <https://esahubble.org/images/heic0604a/> | Publication JPEG (4000 × 3116) |
+
+### Roman Space Telescope images: NASA
+
+Save each file in `assets/roman/`. The full-resolution JPEGs are large (20–40 MB); the pipeline shrinks them to 2560 px.
+
+| Save as | Object | Page | Direct download |
+|---|---|---|---|
+| `orion.jpg` | Orion Nebula (M42) | <https://science.nasa.gov/asset/roman/orion-nebula/> | <https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M912197P56F57W76FA1F75HH.jpg> |
+| `carina.jpg` | Carina Nebula Complex (NGC 3324 region) | <https://science.nasa.gov/asset/roman/carina-nebula-complex/> | <https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M9127D0NP9VQR3GVYXKY7AYM.jpg> |
+| `fornax.jpg` | Fornax A (NGC 1316) | <https://science.nasa.gov/asset/roman/fornax-a/> | <https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M90ZZTSTZEH4SZN6SVCJZVN4.jpg> |
+
+Roman images are published without a north arrow. Their rotation and centre in `config.yaml` were found by matching the bright stars in each image to the Gaia DR3 catalogue.
 
 The Helix page is a two-panel collage, and `config.yaml` crops it to the top panel (`crop: [0, 0, 1, 0.8]`). Check `preview.png` and adjust the crop if needed. Any missing image is skipped with a warning.
 
@@ -145,11 +156,14 @@ Settings live in `config.yaml` (pipeline) and the `CONFIG` object at the top of 
   - Sombrero Galaxy: NASA/ESA and The Hubble Heritage Team (STScI/AURA)
   - Whirlpool Galaxy: NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)
   - Crab Nebula: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)
-  - Carina Nebula: NASA, ESA, N. Smith (University of California, Berkeley), and The Hubble Heritage Team (STScI/AURA)
   - Cigar Galaxy: NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF)
   - Helix Nebula: NASA, ESA, C.R. O'Dell (Vanderbilt University), and M. Meixner, P. McCullough, and G. Bacon (Space Telescope Science Institute)
 
   The images have been **cropped, feathered and reprojected by Rohan**.
+- **Roman Space Telescope images** (NASA, public domain). Credits as given on each page:
+  - Orion Nebula: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)
+  - Carina Nebula Complex: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)
+  - Fornax A: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)
 - NASA-only Hubble images are public domain, but still credit NASA.
 - **three.js** r159: MIT license, vendored in `wallpaper/vendor/`.
 - The on-screen credit line is generated from `author` in `config.yaml`.

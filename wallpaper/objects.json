@@ -47,27 +47,13 @@
     "designation": "M1",
     "ra": 83.636,
     "dec": 22.015,
-    "size_deg": 28.0,
+    "size_deg": 24.0,
     "rotation_deg": 0.0,
     "aspect": 1.0,
     "opacity": 1.0,
     "brightness": 1.0,
     "blend": "screen",
     "overlay": "overlays/crab.webp"
-  },
-  {
-    "key": "carina",
-    "name": "Carina Nebula",
-    "designation": "NGC 3372",
-    "ra": 161.12,
-    "dec": -59.597,
-    "size_deg": 44.0,
-    "rotation_deg": 50.3,
-    "aspect": 2.06452,
-    "opacity": 1.0,
-    "brightness": 1.0,
-    "blend": "screen",
-    "overlay": "overlays/carina.webp"
   },
   {
     "key": "helix",
@@ -96,5 +82,47 @@
     "brightness": 1.0,
     "blend": "screen",
     "overlay": "overlays/cigar.webp"
+  },
+  {
+    "key": "orion",
+    "name": "Orion Nebula",
+    "designation": "M42 \u00b7 Roman",
+    "ra": 83.8554,
+    "dec": -5.4215,
+    "size_deg": 26.0,
+    "rotation_deg": 30.0,
+    "aspect": 0.95547,
+    "opacity": 1.0,
+    "brightness": 1.0,
+    "blend": "screen",
+    "overlay": "overlays/orion.webp"
+  },
+  {
+    "key": "carina",
+    "name": "Carina Nebula",
+    "designation": "NGC 3324 \u00b7 Roman",
+    "ra": 159.5547,
+    "dec": -58.5751,
+    "size_deg": 50.0,
+    "rotation_deg": 80.0,
+    "aspect": 1.60804,
+    "opacity": 1.0,
+    "brightness": 1.0,
+    "blend": "screen",
+    "overlay": "overlays/carina.webp"
+  },
+  {
+    "key": "fornax",
+    "name": "Fornax A",
+    "designation": "NGC 1316 \u00b7 Roman",
+    "ra": 50.6802,
+    "dec": -37.2478,
+    "size_deg": 30.0,
+    "rotation_deg": -57.0,
+    "aspect": 1.52109,
+    "opacity": 1.0,
+    "brightness": 1.0,
+    "blend": "screen",
+    "overlay": "overlays/fornax.webp"
   }
 ]

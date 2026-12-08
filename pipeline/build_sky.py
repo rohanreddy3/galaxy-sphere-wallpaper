@@ -34,7 +34,7 @@ def _rel(path: Path) -> str:
         return str(path)
 
 
-CREDIT = "Star map: NASA/Goddard SVS · Images: ESA/Hubble & NASA · Composited by {author}"
+CREDIT = "Star map: NASA/Goddard SVS · Images: NASA Roman, ESA/Hubble & NASA · Composited by {author}"
 
 
 # ---------------------------------------------------------------------------
